@@ -1,7 +1,9 @@
 import streamlit as st
 import pandas as pd
+import numpy as np
 
-from sklearn.feature_extraction.text import TfidfVectorizer
+from pathlib import Path
+from scipy.sparse import load_npz
 from sklearn.metrics.pairwise import cosine_similarity
 
 st.set_page_config(
@@ -81,32 +83,91 @@ def load_data():
 
     return movies, matrix
 
-movies, tfidf_matrix = load_data()
+@st.cache_resource
+def load_data():
+
+    base_dir = Path(__file__).resolve().parent
+
+    movies = pd.read_csv(
+        base_dir / 'movies_cleaned.csv'
+    )
+
+    matrix = load_npz(
+        base_dir / 'tfidf_matrix.npz'
+    )
+
+    with np.load(
+        base_dir / 'trained_model.npz'
+    ) as model:
+
+        weights = model['weights']
+        bias = model['bias'].item()
+        rating = model['rating_feature']
+        popularity = model['popularity_feature']
+        movie_ids = model['movie_ids']
+
+    assert np.array_equal(
+        movie_ids,
+        movies['movieId'].to_numpy()
+    )
+
+    assert matrix.shape[0] == len(movies)
+
+    return (
+        movies, matrix, weights,
+        bias, rating, popularity
+    )
+
+
+(
+    movies,
+    tfidf_matrix,
+    weights,
+    bias,
+    rating_feature,
+    popularity_feature
+) = load_data()
+
+def sigmoid(z):
+    z = np.clip(z, -500, 500)
+    return 1 / (1 + np.exp(-z))
 
 
 def recommend_movies(idx):
 
     similarity = cosine_similarity(
-        tfidf_matrix[idx], tfidf_matrix
+        tfidf_matrix[idx],
+        tfidf_matrix
     ).flatten()
 
-    results = movies.copy()
+    X = np.column_stack([
+        similarity,
+        rating_feature,
+        popularity_feature
+    ])
 
-    results['similarity'] = similarity
-
-    results['score'] = (
-        0.8 * similarity +
-        0.2 * (results['weighted_rating'] / 5)
+    scores = sigmoid(
+        X @ weights + bias
     )
 
-    results = results.drop(index=idx)
+    scores[idx] = -np.inf
+    scores[similarity <= 0] = -np.inf
 
-    results = results[results['similarity'] > 0]
+    ranked = np.argsort(
+        -scores,
+        kind='stable'
+    )
 
-    return results.sort_values(
-        'score', ascending=False
-    ).head(5)
+    ranked = ranked[
+        np.isfinite(scores[ranked])
+    ][:5]
 
+    results = movies.iloc[ranked].copy()
+
+    results['similarity'] = similarity[ranked]
+    results['model_score'] = scores[ranked]
+
+    return results
 
 st.title("🎬 MovieRec AI")
 
@@ -114,7 +175,7 @@ st.subheader("Find your next favorite movie")
 
 st.write(
     "Select a movie you like and discover "
-    "five similar movies based on genres and ratings."
+    "five similar movies based on genres, ratings and popularity."
 )
 
 st.divider()
@@ -166,7 +227,7 @@ st.caption(
 )
 
 st.caption(
-    "The Grouplens MovieLens Dataset."
+    "The Grouplens MovieLens Dataset, TF-IDF and Cosine Similarity and Logistic Regression"
 )
 
 

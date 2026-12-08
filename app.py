@@ -14,10 +14,10 @@ st.markdown("""
 <style>
 
 .stApp {
-    background-color: #090E14;
+    background-color: #090C15;
     background-image: 
-        radial-gradient(circle at 50% 0%, rgba(28, 128, 168, 0.24) 0%, rgba(9, 14, 20, 0) 55%),
-        radial-gradient(circle at 85% 90%, rgba(28, 128, 168, 0.09) 0%, rgba(9, 14, 20, 0) 40%);
+        radial-gradient(circle at 50% 0%, rgba(42, 104, 210, 0.22) 0%, rgba(9, 12, 21, 0) 55%),
+        radial-gradient(circle at 85% 90%, rgba(42, 104, 210, 0.08) 0%, rgba(9, 12, 21, 0) 40%);
 }
 
     .stApp h1 {

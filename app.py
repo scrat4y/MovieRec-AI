@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 
@@ -11,7 +10,6 @@ st.set_page_config(
     layout="centered"
 )
 
-# Custom interface styles
 st.markdown("""
 <style>
     .stApp h1 {
@@ -157,13 +155,7 @@ if st.button("Get Recommendations", type="primary",
 st.divider()
 
 st.caption(
-    "MovieRec AI | Movie Recommendation System"
+    "MovieRec AI | Movie Recommendation System | Prompt Pirates Project for AI"
 )
 
-st.caption(
-    "Powered by MovieLens, TF-IDF and Cosine Similarity"
-)
 
-st.caption(
-    "Educational project using the GroupLens MovieLens dataset."
-)

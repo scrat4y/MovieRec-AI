@@ -12,6 +12,13 @@ st.set_page_config(
 
 st.markdown("""
 <style>
+
+.stApp {
+    background-color: #0B0F0D;
+    background-image: 
+        radial-gradient(circle at 50% 0%, rgba(36, 145, 84, 0.22) 0%, rgba(11, 15, 13, 0) 55%),
+        radial-gradient(circle at 85% 90%, rgba(36, 145, 84, 0.08) 0%, rgba(11, 15, 13, 0) 40%);
+}
     .stApp h1 {
         font-size: 54px !important;
         font-weight: 800 !important;
@@ -24,7 +31,6 @@ st.markdown("""
         }
     }
 
-    /* Primary recommendation button */
     .stApp [data-testid="stButton"] button:is(
         [kind="primary"], [data-testid="stBaseButton-primary"]
     ) {

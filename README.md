@@ -126,7 +126,7 @@ For local inference, keep `app.py`, `requirements.txt`, `movies_cleaned.csv`, `t
 
 - **Reused:** MovieLens dataset, Python, NumPy, Pandas, Matplotlib, SciPy, scikit-learn (TF-IDF and cosine similarity), Google Colab and Streamlit.
 - **Project-specific implementation:** preprocessing, feature engineering, NumPy logistic regression training loop, recommendation ranking, evaluation and Streamlit integration. No pretrained logistic regression model was used.
-- **AI assistance:** ChatGPT was used to help develop and debug code, plan experiments, and draft documentation. The team should review the implementation and be able to explain its decisions and results.
+- **AI assistance:** ChatGPT was used to help develop and debug code and draft documentation.
 
 ## Reference
 

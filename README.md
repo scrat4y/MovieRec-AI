@@ -1,73 +1,7 @@
 # MovieRec AI — Movie Recommendation System
 
-An educational AI team project for Artificial Intelligence (SOC4040), Fall 2026, Inha University in Tashkent.
-
-MovieRec AI helps users find movies to watch. Select a movie you like, and the app recommends up to five movies using genre similarity, ratings and popularity. Each recommendation displays its title, genres, average rating and genre similarity.
-
 **Online demo:** [MovieRec AI](https://movierec-ai-project.streamlit.app/)
 
-## Team members
-
-| Name | Student ID | Assigned responsibility |
-|---|---|---|
-| Fazliddin Fayzullaev | U2310080 | Project coordination and recommendation model |
-| Ali Emirveliyev | U2310075 | Streamlit interface and deployment |
-| Izzatbek Ashurov | U2310038 | Dataset preparation and visualization |
-| Saidakbar Alisherov | U2310028 | Evaluation, documentation and presentation |
-
-## Dataset
-
-We use the [MovieLens Latest Small dataset](https://grouplens.org/datasets/movielens/latest/) provided by GroupLens. The original dataset contains 9,742 movies, 100,836 ratings and 610 users. After cleaning and removing movies without listed genres, the catalog contains 9,708 movies. The processed catalog contains movie IDs, titles, genres, average ratings and rating counts.
-
-The dataset is an existing public dataset, not data collected by the team. We use it for this educational project under its original license conditions. See `DATASET_LICENSE.txt` for the original dataset terms.
-
-## Methodology
-
-1. Clean the movie and rating data and calculate rating statistics.
-2. Convert genres to numerical vectors using TF-IDF. Calculate cosine similarity between the selected movie and candidate movies.
-3. Build three features: genre similarity, normalized weighted rating and normalized log popularity.
-4. Train a logistic regression ranking model implemented with NumPy, using sigmoid, binary cross-entropy and gradient descent. The model was trained for 1,000 epochs with a learning rate of 0.5.
-5. Compare eight recommendation approaches and select the final model using validation results.
-6. Save the trained parameters and TF-IDF matrix, then load them in the Streamlit application without retraining.
-
-The app excludes the selected movie and movies with zero genre similarity, then ranks the remaining movies by the trained model score.
-
-## Experimental results
-
-Users were divided into four groups: feature statistics (244 users), model training (122), validation (122) and final testing (122). Each evaluation uses a liked movie as input and checks recommendations against other known liked movies (ratings of 4 or higher). All methods use the same evaluation cases within each split.
-
-- **Hit Rate@5:** fraction of evaluation cases with at least one known liked movie in the top five.
-- **Precision@5:** average fraction of the five recommendations that are known liked movies.
-- **Genre Relevance@5:** average cosine genre similarity across the top five (expressed as a percentage below).
-
-### Final test results
-
-| Method | Hit Rate@5 | Precision@5 | Genre Relevance@5 |
-|---|---:|---:|---:|
-| Popularity | 77.69% | 37.19% | 23.68% |
-| Content | 21.49% | 5.29% | 98.55% |
-| Hybrid 90/10 | 28.93% | 8.10% | 98.54% |
-| Hybrid 80/20 | 29.75% | 8.43% | 98.51% |
-| Hybrid 70/30 | 33.06% | 9.26% | 98.43% |
-| Hybrid 50/50 | 38.02% | 10.91% | 98.07% |
-| Hybrid 30/70 | 49.59% | 17.52% | 94.44% |
-| **Logistic Regression** | **71.90%** | **34.21%** | **47.42%** |
-
-![Final test results](final_test_results.png)
-
-Logistic Regression was selected on the validation set because it achieved the highest Precision@5 (32.30%) among the methods that use the selected movie. It also achieved 71.31% Hit Rate@5 on validation. On the final test, popularity alone had higher hit rate and precision, but Logistic Regression had higher genre relevance and uses the selected movie as an input. It is a trade-off, not the winner on every metric.
-
-Training loss decreased from 0.6931 to 0.3735. The saved model was reloaded and its Matrix recommendations were verified against the original model in the notebook.
-
-![Training loss](training_loss.png)
-
-### Limitations
-
-- The model uses genre information rather than plot descriptions or detailed personal preferences.
-- Popularity has the largest learned coefficient; recommendations may favor well-known movies. The weighted-rating coefficient is negative in this trained model.
-- Unrated movies were used as sampled negative examples for training. An unrated movie is not necessarily disliked.
-- The final test users were also used in the earlier baseline experiment, so the final test is not a completely untouched test set across the whole project.
-- Offline results based on recorded likes are not a direct measure of real user satisfaction.
 
 ## How to run locally (Windows)
 

@@ -73,7 +73,6 @@ The application loads the pre-trained model directly without
 retraining. The `MovieRec_AI.ipynb` notebook is used to reproduce
 data preparation, model training, and evaluation experiments.
 
-For local inference, keep `app.py`, `requirements.txt`, `movies_cleaned.csv`, `trained_model.npz` and `tfidf_matrix.npz` together in the same folder. The notebook is used for reproducing the training and experiments, not for running the demo.
 
 
 

@@ -100,25 +100,41 @@ Internet access is needed to download the project and install the dependencies. 
 
 If `requirements.txt` or `app.py` cannot be found, check the current folder with `dir`. If there is another extracted folder inside it, open that folder first.
 
-## Repository structure
+
+## Repository Structure
 
 ```text
 MovieRec-AI/
-├── app.py                    # Streamlit application and model inference
-├── requirements.txt          # Python dependencies
-├── MovieRec_AI.ipynb           # Data preparation, training and evaluation
-├── movies_cleaned.csv         # Processed movie catalog
-├── trained_model.npz          # Trained weights, bias and saved features
-├── tfidf_matrix.npz           # Saved sparse TF-IDF matrix
-├── validation_results.csv     # Validation comparison
-├── validation_comparison.png  # Validation chart
-├── final_test_results.csv     # Final test comparison
-├── final_test_results.png     # Final test chart
-├── model_parameters.csv       # Learned coefficients
-├── training_loss.png          # Training loss chart
-├── DATASET_LICENSE.txt        # Original MovieLens terms
-└── README.md
+├── app.py                      # Streamlit web application
+├── MovieRec_AI.ipynb           # Data preparation, model training and evaluation
+├── requirements.txt            # Required Python libraries
+│
+├── movies_cleaned.csv          # Cleaned movie dataset
+├── trained_model.npz           # Trained model weights, bias and features
+├── tfidf_matrix.npz            # Precomputed TF-IDF matrix
+│
+├── experimental_results.csv    # Initial experimental results
+├── algorithm_comparison.png    # Initial algorithm comparison chart
+├── validation_results.csv      # Validation results
+├── validation_comparison.png   # Validation comparison chart
+├── final_test_results.csv      # Final model evaluation results
+├── final_test_results.png      # Final model comparison chart
+├── model_parameters.csv        # Learned model coefficients
+├── training_loss.png           # Logistic regression training loss
+│
+├── DATASET_LICENSE.txt         # Original MovieLens dataset license
+└── README.md                   # Project overview and setup instructions
 ```
+
+For local deployment, keep `app.py`, `requirements.txt`,
+`movies_cleaned.csv`, `trained_model.npz`, and `tfidf_matrix.npz`
+in the same directory.
+
+The application loads the pre-trained model directly without
+retraining. The `MovieRec_AI.ipynb` notebook is used to reproduce
+data preparation, model training, and evaluation experiments.
+```
+
 
 For local inference, keep `app.py`, `requirements.txt`, `movies_cleaned.csv`, `trained_model.npz` and `tfidf_matrix.npz` together in the same folder. The notebook is used for reproducing the training and experiments, not for running the demo.
 

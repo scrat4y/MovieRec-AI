@@ -122,6 +122,10 @@ MovieRec-AI/
 
 For local inference, keep `app.py`, `requirements.txt`, `movies_cleaned.csv`, `trained_model.npz` and `tfidf_matrix.npz` together in the same folder. The notebook is used for reproducing the training and experiments, not for running the demo.
 
+## Team Collaboration
+
+All team members worked together during group meetings using a shared laptop. Therefore, most project changes and GitHub commits were made through a single GitHub account. However, each team member contributed to the development, implementation, testing, or documentation of the project according to their assigned responsibilities.
+
 ## Tools and reuse disclosure
 
 - **Reused:** MovieLens dataset, Python, NumPy, Pandas, Matplotlib, SciPy, scikit-learn (TF-IDF and cosine similarity), Google Colab and Streamlit.

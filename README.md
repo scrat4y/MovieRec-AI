@@ -35,6 +35,9 @@ Internet access is needed to download the project and install the dependencies. 
 If `requirements.txt` or `app.py` cannot be found, check the current folder with `dir`. If there is another extracted folder inside it, open that folder first.
 
 
+## Team Collaboration
+
+All team members worked together during group meetings using a shared laptop. Therefore, most project changes and GitHub commits were made through a single GitHub account. However, each team member contributed to the development, implementation, testing, or documentation of the project according to their assigned responsibilities.
 
 
 ## Repository Structure
@@ -74,18 +77,5 @@ For local inference, keep `app.py`, `requirements.txt`, `movies_cleaned.csv`, `t
 
 
 
-## Team Collaboration
-
-All team members worked together during group meetings using a shared laptop. Therefore, most project changes and GitHub commits were made through a single GitHub account. However, each team member contributed to the development, implementation, testing, or documentation of the project according to their assigned responsibilities.
-
-## Tools and reuse disclosure
-
-- **Reused:** MovieLens dataset, Python, NumPy, Pandas, Matplotlib, SciPy, scikit-learn (TF-IDF and cosine similarity), Google Colab and Streamlit.
-- **Project-specific implementation:** preprocessing, feature engineering, NumPy logistic regression training loop, recommendation ranking, evaluation and Streamlit integration. No pretrained logistic regression model was used.
-- **AI assistance:** ChatGPT was used to help develop and debug code and draft documentation.
 
 
-
-## Reference
-
-Harper, F. M., & Konstan, J. A. (2015). The MovieLens Datasets: History and Context. ACM Transactions on Interactive Intelligent Systems, 5(4). https://doi.org/10.1145/2827872

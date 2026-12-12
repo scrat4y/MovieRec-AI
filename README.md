@@ -69,10 +69,10 @@ in the same directory.
 The application loads the pre-trained model directly without
 retraining. The `MovieRec_AI.ipynb` notebook is used to reproduce
 data preparation, model training, and evaluation experiments.
-```
-
 
 For local inference, keep `app.py`, `requirements.txt`, `movies_cleaned.csv`, `trained_model.npz` and `tfidf_matrix.npz` together in the same folder. The notebook is used for reproducing the training and experiments, not for running the demo.
+
+
 
 ## Team Collaboration
 
@@ -83,6 +83,8 @@ All team members worked together during group meetings using a shared laptop. Th
 - **Reused:** MovieLens dataset, Python, NumPy, Pandas, Matplotlib, SciPy, scikit-learn (TF-IDF and cosine similarity), Google Colab and Streamlit.
 - **Project-specific implementation:** preprocessing, feature engineering, NumPy logistic regression training loop, recommendation ranking, evaluation and Streamlit integration. No pretrained logistic regression model was used.
 - **AI assistance:** ChatGPT was used to help develop and debug code and draft documentation.
+
+
 
 ## Reference
 
